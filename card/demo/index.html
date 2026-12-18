@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Xiaomi Pet Fountain 2 card demo</title>
+    <style>
+      :root {
+        --primary-color: #03a9f4;
+        --primary-text-color: #212121;
+        --secondary-text-color: #727272;
+        --divider-color: rgba(0, 0, 0, 0.12);
+        --card-background-color: #fff;
+        --warning-color: #ffa600;
+        --error-color: #db4437;
+        --success-color: #43a047;
+        --page: #f1f3f6;
+      }
+      :root.dark {
+        --primary-text-color: #e1e1e1;
+        --secondary-text-color: #9b9b9b;
+        --divider-color: rgba(255, 255, 255, 0.14);
+        --card-background-color: #1c1c1e;
+        --page: #111;
+      }
+      body {
+        margin: 0;
+        padding: 20px;
+        background: var(--page);
+        color: var(--primary-text-color);
+        font-family: Roboto, 'Segoe UI', sans-serif;
+      }
+      .toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 20px;
+        font-size: 13px;
+      }
+      .toolbar button {
+        padding: 6px 12px;
+        border: 1px solid var(--divider-color);
+        border-radius: 8px;
+        background: var(--card-background-color);
+        color: inherit;
+        cursor: pointer;
+      }
+      .toolbar button.current {
+        border-color: var(--primary-color);
+        color: var(--primary-color);
+      }
+      .toolbar .gap {
+        width: 12px;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(320px, 380px));
+        gap: 20px;
+        align-items: start;
+      }
+      h3 {
+        margin: 0 0 8px;
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--secondary-text-color);
+      }
+      /* `?shot` hides the controls for README screenshots. */
+      .shot .toolbar,
+      .shot #log {
+        display: none;
+      }
+      #log {
+        margin-top: 20px;
+        font: 12px/1.5 ui-monospace, Consolas, monospace;
+        color: var(--secondary-text-color);
+        white-space: pre-wrap;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="toolbar">
+      <span>State</span>
+      <button data-state="idle">Idle, auto</button>
+      <button data-state="watering">Watering</button>
+      <button data-state="interval">Interval</button>
+      <button data-state="constant">Constant</button>
+      <button data-state="low_water">Water shortage</button>
+      <button data-state="blocked">Pump blocked</button>
+      <button data-state="fault">Fault</button>
+      <button data-state="low_battery">Low battery</button>
+      <button data-state="charging">Charging</button>
+      <button data-state="unavailable">Unavailable</button>
+      <span class="gap"></span>
+      <button data-sim="theme">Dark / light</button>
+      <button data-sim="lang">EN / UK</button>
+    </div>
+    <div class="grid">
+      <div>
+        <h3>layout: fountain</h3>
+        <xiaomi-pet-fountain-2-card data-layout="fountain"></xiaomi-pet-fountain-2-card>
+      </div>
+      <div>
+        <h3>layout: compact</h3>
+        <xiaomi-pet-fountain-2-card data-layout="compact"></xiaomi-pet-fountain-2-card>
+      </div>
+      <div>
+        <h3>layout: stats</h3>
+        <xiaomi-pet-fountain-2-card data-layout="stats"></xiaomi-pet-fountain-2-card>
+      </div>
+    </div>
+    <div id="log"></div>
+
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,87 @@
+{
+  "entity": {
+    "select": {
+      "mode": {
+        "default": "mdi:fountain",
+        "state": {
+          "auto": "mdi:motion-sensor",
+          "interval": "mdi:timer-outline",
+          "constant": "mdi:fountain"
+        }
+      }
+    },
+    "number": {
+      "water_interval": {
+        "default": "mdi:timer-outline"
+      }
+    },
+    "switch": {
+      "child_lock": {
+        "default": "mdi:lock-open-variant",
+        "state": {
+          "on": "mdi:lock"
+        }
+      },
+      "no_disturb": {
+        "default": "mdi:bell-outline",
+        "state": {
+          "on": "mdi:bell-sleep"
+        }
+      }
+    },
+    "time": {
+      "no_disturb_start": {
+        "default": "mdi:clock-start"
+      },
+      "no_disturb_end": {
+        "default": "mdi:clock-end"
+      }
+    },
+    "sensor": {
+      "status": {
+        "default": "mdi:water-off-outline",
+        "state": {
+          "watering": "mdi:fountain"
+        }
+      },
+      "charging_state": {
+        "default": "mdi:battery",
+        "state": {
+          "charging": "mdi:battery-charging",
+          "full": "mdi:battery-check"
+        }
+      },
+      "filter_life": {
+        "default": "mdi:air-filter"
+      },
+      "filter_days_left": {
+        "default": "mdi:calendar-clock"
+      }
+    },
+    "binary_sensor": {
+      "water_shortage": {
+        "default": "mdi:water-check",
+        "state": {
+          "on": "mdi:water-alert"
+        }
+      },
+      "pump_blocked": {
+        "default": "mdi:pump",
+        "state": {
+          "on": "mdi:pump-off"
+        }
+      },
+      "fault": {
+        "default": "mdi:check-circle-outline",
+        "state": {
+          "on": "mdi:alert-circle-outline"
+        }
+      }
+    },
+    "button": {
+      "reset_filter": {
+        "default": "mdi:air-filter"
+      }
+    }
+  }
+}

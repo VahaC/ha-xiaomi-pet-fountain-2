@@ -1,0 +1,29 @@
+{
+  "domain": "xiaomi_pet_fountain_2",
+  "name": "Xiaomi Pet Fountain 2",
+  "after_dependencies": [
+    "lovelace"
+  ],
+  "codeowners": [
+    "@VahaC"
+  ],
+  "config_flow": true,
+  "dependencies": [
+    "http",
+    "frontend"
+  ],
+  "dhcp": [
+    {
+      "hostname": "xiaomi-pet*waterer-70m2*"
+    },
+    {
+      "registered_devices": true
+    }
+  ],
+  "documentation": "https://github.com/VahaC/ha-xiaomi-pet-fountain-2",
+  "integration_type": "device",
+  "iot_class": "local_polling",
+  "issue_tracker": "https://github.com/VahaC/ha-xiaomi-pet-fountain-2/issues",
+  "requirements": [],
+  "version": "0.1.0"
+}

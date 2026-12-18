@@ -1,0 +1,96 @@
+export const en = {
+  card_name: 'Xiaomi Pet Fountain 2',
+  card_description: 'Pet fountain card with fountain, compact and stats layouts',
+  unavailable: 'Unavailable',
+  fault: 'Device fault',
+  blocked: 'Pump blocked',
+  no_water: 'Refill water',
+  watering: 'Water flowing',
+  idle: 'Idle',
+  idle_auto: 'Waiting for a pet',
+  idle_interval: 'Every {n} min',
+  mode: 'Mode',
+  mode_auto: 'Auto',
+  mode_interval: 'Interval',
+  mode_constant: 'Constant',
+  interval: 'Interval',
+  minutes: '{n} min',
+  decrease: 'Shorter interval',
+  increase: 'Longer interval',
+  battery: 'Battery',
+  on_battery: 'On battery',
+  charging: 'Charging',
+  charged: 'Charged',
+  usb: 'USB power',
+  low_battery: 'Low battery',
+  filter: 'Filter',
+  days: '{n} d',
+  days_left: '{n} d left',
+  lock: 'Lock',
+  child_lock: 'Child lock',
+  no_disturb: 'No disturb',
+  missing_entity: 'Entity not found',
+
+  ed_entity: 'Mode entity of the fountain',
+  ed_name: 'Name',
+  ed_layout: 'Layout',
+  ed_layout_fountain: 'Fountain',
+  ed_layout_compact: 'Compact',
+  ed_layout_stats: 'Stats',
+  ed_filter_warning: 'Filter warning below (%)',
+  ed_battery_warning: 'Battery warning below (%)',
+};
+
+export type Key = keyof typeof en;
+
+export const uk: Record<Key, string> = {
+  card_name: 'Xiaomi Pet Fountain 2',
+  card_description: 'Картка поїлки з макетами «фонтан», «компактний» і «показники»',
+  unavailable: 'Недоступна',
+  fault: 'Несправність',
+  blocked: 'Помпу заблоковано',
+  no_water: 'Долийте воду',
+  watering: 'Вода тече',
+  idle: 'Очікування',
+  idle_auto: 'Чекає улюбленця',
+  idle_interval: 'Кожні {n} хв',
+  mode: 'Режим',
+  mode_auto: 'Авто',
+  mode_interval: 'Інтервал',
+  mode_constant: 'Постійно',
+  interval: 'Інтервал',
+  minutes: '{n} хв',
+  decrease: 'Коротший інтервал',
+  increase: 'Довший інтервал',
+  battery: 'Батарея',
+  on_battery: 'Від батареї',
+  charging: 'Заряджається',
+  charged: 'Заряджено',
+  usb: 'Від USB',
+  low_battery: 'Низький заряд',
+  filter: 'Фільтр',
+  days: '{n} дн.',
+  days_left: 'ще {n} дн.',
+  lock: 'Блок',
+  child_lock: 'Блокування кнопок',
+  no_disturb: 'Не турбувати',
+  missing_entity: 'Сутність не знайдено',
+
+  ed_entity: 'Сутність режиму поїлки',
+  ed_name: 'Назва',
+  ed_layout: 'Макет',
+  ed_layout_fountain: 'Фонтан',
+  ed_layout_compact: 'Компактний',
+  ed_layout_stats: 'Показники',
+  ed_filter_warning: 'Попереджати про фільтр нижче (%)',
+  ed_battery_warning: 'Попереджати про батарею нижче (%)',
+};
+
+const languages: Record<string, Record<Key, string>> = { en, uk };
+
+/** Text in the given language (English when it has none); `{n}` is replaced with `n`. */
+export function localize(key: Key, language?: string, n?: number | string): string {
+  const lang = (language ?? 'en').split('-')[0];
+  const text = languages[lang]?.[key] ?? en[key];
+  return n === undefined ? text : text.replace('{n}', String(n));
+}

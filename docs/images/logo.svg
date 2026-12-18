@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Integration logo. The PNG files in custom_components/xiaomi_pet_fountain_2/brand are rendered from it. -->
+  <defs>
+    <linearGradient id="b-body" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#42A5F5"/><stop offset="1" stop-color="#1565C0"/>
+    </linearGradient>
+  </defs>
+  <g fill="#90CAF9">
+    <path d="M128 14 C128 14 106 42 106 56 A22 22 0 0 0 150 56 C150 42 128 14 128 14 Z"/>
+    <path d="M82 40 C82 40 70 56 70 64 A12 12 0 0 0 94 64 C94 56 82 40 82 40 Z"/>
+    <path d="M174 40 C174 40 162 56 162 64 A12 12 0 0 0 186 64 C186 56 174 40 174 40 Z"/>
+  </g>
+  <rect x="54" y="84" width="148" height="30" rx="15" fill="#90CAF9"/>
+  <rect x="40" y="98" width="176" height="136" rx="38" fill="url(#b-body)"/>
+  <g fill="#fff">
+    <ellipse cx="128" cy="184" rx="27" ry="22"/>
+    <ellipse cx="91" cy="160" rx="11" ry="14" transform="rotate(-24 91 160)"/>
+    <ellipse cx="115" cy="141" rx="11" ry="15" transform="rotate(-8 115 141)"/>
+    <ellipse cx="141" cy="141" rx="11" ry="15" transform="rotate(8 141 141)"/>
+    <ellipse cx="165" cy="160" rx="11" ry="14" transform="rotate(24 165 160)"/>
+  </g>
+</svg>

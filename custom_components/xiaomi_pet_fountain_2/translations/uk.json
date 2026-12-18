@@ -1,0 +1,138 @@
+{
+  "config": {
+    "flow_title": "{name} ({host})",
+    "step": {
+      "user": {
+        "title": "Xiaomi Pet Fountain 2",
+        "description": "Home Assistant спілкується з поїлкою напряму у вашій локальній мережі. Потрібні її IP-адреса і токен із 32 символів. Поїлка на батареї засинає, тому перевірка може тривати до 40 секунд. [Як отримати токен]({token_guide_url})",
+        "data": {
+          "host": "IP-адреса",
+          "token": "Токен"
+        },
+        "data_description": {
+          "host": "Закріпіть за поїлкою постійну адресу в роутері, щоб вона не змінювалася.",
+          "token": "32 шістнадцяткові символи. Змінюється, коли поїлку знову додають у Mi Home."
+        }
+      },
+      "reconfigure": {
+        "title": "Xiaomi Pet Fountain 2",
+        "description": "Змініть IP-адресу або токен цієї поїлки. [Як отримати токен]({token_guide_url})",
+        "data": {
+          "host": "IP-адреса",
+          "token": "Токен"
+        },
+        "data_description": {
+          "host": "Закріпіть за поїлкою постійну адресу в роутері, щоб вона не змінювалася.",
+          "token": "32 шістнадцяткові символи. Змінюється, коли поїлку знову додають у Mi Home."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Ця адреса не відповідає. Перевірте IP-адресу і те, що поїлка в одній мережі з Home Assistant. Поїлка на батареї засинає: спробуйте ще раз, перш ніж щось міняти.",
+      "invalid_token": "Пристрій відповідає, але не на цей токен. Перевірте токен: він змінюється, коли поїлку знову додають у Mi Home.",
+      "invalid_token_format": "Токен має складатися рівно з 32 шістнадцяткових символів (0-9, a-f).",
+      "wrong_model": "Цей пристрій не є Mijia Smart Pet Fountain 2 (xiaomi.pet_waterer.70m2).",
+      "unknown": "Неочікувана відповідь пристрою. Перегляньте журнал Home Assistant."
+    },
+    "abort": {
+      "already_configured": "Цю поїлку вже налаштовано.",
+      "reconfigure_successful": "Налаштування збережено.",
+      "wrong_device": "За цією адресою інша поїлка, а не та, яку ви переналаштовуєте."
+    }
+  },
+  "entity": {
+    "select": {
+      "mode": {
+        "name": "Режим",
+        "state": {
+          "auto": "Авто",
+          "interval": "Інтервал",
+          "constant": "Постійно"
+        }
+      }
+    },
+    "number": {
+      "water_interval": {
+        "name": "Інтервал подачі води"
+      }
+    },
+    "switch": {
+      "child_lock": {
+        "name": "Блокування кнопок"
+      },
+      "no_disturb": {
+        "name": "Не турбувати"
+      }
+    },
+    "time": {
+      "no_disturb_start": {
+        "name": "Не турбувати: початок"
+      },
+      "no_disturb_end": {
+        "name": "Не турбувати: кінець"
+      }
+    },
+    "sensor": {
+      "status": {
+        "name": "Статус",
+        "state": {
+          "idle": "Очікує",
+          "watering": "Подає воду"
+        }
+      },
+      "battery": {
+        "name": "Батарея"
+      },
+      "charging_state": {
+        "name": "Зарядка",
+        "state": {
+          "not_charging": "Не заряджається",
+          "charging": "Заряджається",
+          "full": "Заряджено"
+        }
+      },
+      "filter_life": {
+        "name": "Ресурс фільтра"
+      },
+      "filter_days_left": {
+        "name": "Залишок фільтра"
+      }
+    },
+    "binary_sensor": {
+      "water_shortage": {
+        "name": "Брак води"
+      },
+      "pump_blocked": {
+        "name": "Помпу заблоковано"
+      },
+      "fault": {
+        "name": "Несправність"
+      },
+      "low_battery": {
+        "name": "Низький заряд"
+      },
+      "usb_power": {
+        "name": "Живлення USB"
+      }
+    },
+    "button": {
+      "reset_filter": {
+        "name": "Скинути ресурс фільтра"
+      }
+    }
+  },
+  "exceptions": {
+    "command_failed": {
+      "message": "Поїлка не прийняла команду: {error}"
+    },
+    "no_answer": {
+      "message": "Поїлка за адресою {host} не відповідає."
+    },
+    "no_answer_token": {
+      "message": "Поїлка за адресою {host} відповідає, але не на збережений токен. Якщо її знову додавали в Mi Home, введіть новий токен через «Переналаштувати»."
+    },
+    "wrong_model": {
+      "message": "Пристрій повідомляє модель {model}; ця інтеграція підтримує лише xiaomi.pet_waterer.70m2."
+    }
+  }
+}

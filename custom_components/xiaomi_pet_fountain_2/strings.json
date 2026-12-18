@@ -1,0 +1,138 @@
+{
+  "config": {
+    "flow_title": "{name} ({host})",
+    "step": {
+      "user": {
+        "title": "Xiaomi Pet Fountain 2",
+        "description": "Home Assistant talks to the fountain directly over your local network. You need its IP address and its 32-character token. The fountain sleeps on its battery, so the check can take up to 40 seconds. [How to get the token]({token_guide_url})",
+        "data": {
+          "host": "IP address",
+          "token": "Token"
+        },
+        "data_description": {
+          "host": "Give the fountain a fixed address in your router so it does not change.",
+          "token": "32 hexadecimal characters. It changes when the fountain is paired with Mi Home again."
+        }
+      },
+      "reconfigure": {
+        "title": "Xiaomi Pet Fountain 2",
+        "description": "Change the IP address or the token of this fountain. [How to get the token]({token_guide_url})",
+        "data": {
+          "host": "IP address",
+          "token": "Token"
+        },
+        "data_description": {
+          "host": "Give the fountain a fixed address in your router so it does not change.",
+          "token": "32 hexadecimal characters. It changes when the fountain is paired with Mi Home again."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "No answer from this address. Check the IP address and that the fountain is on the same network as Home Assistant. The fountain sleeps on its battery: try once more before changing anything.",
+      "invalid_token": "The device answers, but not to this token. Check the token: it changes when the fountain is paired with Mi Home again.",
+      "invalid_token_format": "The token must be exactly 32 hexadecimal characters (0-9, a-f).",
+      "wrong_model": "This device is not a Mijia Smart Pet Fountain 2 (xiaomi.pet_waterer.70m2).",
+      "unknown": "Unexpected answer from the device. Check the Home Assistant log."
+    },
+    "abort": {
+      "already_configured": "This fountain is already set up.",
+      "reconfigure_successful": "The settings were saved.",
+      "wrong_device": "This address belongs to a different fountain than the one being reconfigured."
+    }
+  },
+  "entity": {
+    "select": {
+      "mode": {
+        "name": "Mode",
+        "state": {
+          "auto": "Auto",
+          "interval": "Interval",
+          "constant": "Constant"
+        }
+      }
+    },
+    "number": {
+      "water_interval": {
+        "name": "Water interval"
+      }
+    },
+    "switch": {
+      "child_lock": {
+        "name": "Child lock"
+      },
+      "no_disturb": {
+        "name": "Do not disturb"
+      }
+    },
+    "time": {
+      "no_disturb_start": {
+        "name": "Do not disturb start"
+      },
+      "no_disturb_end": {
+        "name": "Do not disturb end"
+      }
+    },
+    "sensor": {
+      "status": {
+        "name": "Status",
+        "state": {
+          "idle": "Idle",
+          "watering": "Water running"
+        }
+      },
+      "battery": {
+        "name": "Battery"
+      },
+      "charging_state": {
+        "name": "Charging",
+        "state": {
+          "not_charging": "Not charging",
+          "charging": "Charging",
+          "full": "Fully charged"
+        }
+      },
+      "filter_life": {
+        "name": "Filter life"
+      },
+      "filter_days_left": {
+        "name": "Filter days left"
+      }
+    },
+    "binary_sensor": {
+      "water_shortage": {
+        "name": "Water shortage"
+      },
+      "pump_blocked": {
+        "name": "Pump blocked"
+      },
+      "fault": {
+        "name": "Fault"
+      },
+      "low_battery": {
+        "name": "Low battery"
+      },
+      "usb_power": {
+        "name": "USB power"
+      }
+    },
+    "button": {
+      "reset_filter": {
+        "name": "Reset filter life"
+      }
+    }
+  },
+  "exceptions": {
+    "command_failed": {
+      "message": "The fountain did not accept the command: {error}"
+    },
+    "no_answer": {
+      "message": "No answer from the fountain at {host}."
+    },
+    "no_answer_token": {
+      "message": "The fountain at {host} answers, but not to the stored token. If it was paired with Mi Home again, enter the new token with Reconfigure."
+    },
+    "wrong_model": {
+      "message": "The device reports the model {model}; this integration supports xiaomi.pet_waterer.70m2 only."
+    }
+  }
+}
