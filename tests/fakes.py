@@ -25,10 +25,12 @@ HOST = "192.0.2.50"
 MAC = "44:F7:70:A0:10:FB"
 UNIQUE_ID = "44:f7:70:a0:10:fb"
 FIRMWARE = "1.0.47_0030"
-HARDWARE = "esp32"
+HARDWARE = "BL616_ECO"
 
+# What the author's fountain answered on 2026-12-18 (firmware 1.0.47_0030), other than the
+# battery, the filter and the end of do not disturb. Note the boolean for the fault.
 DEFAULTS: dict[str, Any] = {
-    "fault": 0,
+    "fault": True,
     "status": 1,
     "mode": 0,
     "water_interval": 90,

@@ -92,7 +92,7 @@ class FountainBinarySensor(FountainEntity, BinarySensorEntity):
 
     @property
     def extra_state_attributes(self) -> dict[str, Any] | None:
-        """The raw fault code: the specification names only 0, "no faults"."""
+        """What the device answered for the fault, see ``FountainState.has_fault``."""
         if self.entity_description.key != "fault":
             return None
-        return {"code": self.coordinator.data.fault}
+        return {"raw_value": self.coordinator.data.fault}

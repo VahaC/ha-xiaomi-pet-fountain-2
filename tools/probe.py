@@ -53,6 +53,9 @@ def _describe(name: str, value: object, device_module: types.ModuleType) -> str:
         return f"  ({names[name].get(value, 'unknown value')})"
     if name in ("no_disturb_start", "no_disturb_end") and isinstance(value, int):
         return f"  ({value // 3600:02d}:{value % 3600 // 60:02d})"
+    if name == "fault":
+        state = device_module.FountainState(fault=value).has_fault
+        return f"  ({'fault' if state else 'no fault'}; a healthy fountain answers True)"
     if name == "filter_days_left":
         return "  (the specification says hours; a new filter showing about 30 means days)"
     return ""

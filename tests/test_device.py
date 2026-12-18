@@ -132,8 +132,26 @@ def test_unknown_values_stay_unknown() -> None:
     assert state.has_fault is None
     assert state.merged({}) is state
     assert state.merged({"status": 1, "fault": 0}).watering is False
-    assert state.merged({"fault": 0}).has_fault is False
     assert state.with_value("mode", 2).mode == 2
+
+
+@pytest.mark.parametrize(
+    ("raw", "fault"),
+    [
+        (True, False),  # what firmware 1.0.47_0030 answers while everything is fine
+        (False, True),
+        (0, False),  # the specification: 0 is "no faults"
+        (1, True),
+        (7, True),
+    ],
+)
+def test_fault_is_a_reversed_boolean_or_a_code(raw: bool | int, fault: bool) -> None:
+    assert FountainState(fault=raw).has_fault is fault
+
+
+def test_merged_keeps_the_other_values() -> None:
+    state = FountainState(battery=82)
+    assert state.merged({"fault": True}).battery == 82
 
 
 async def test_write() -> None:

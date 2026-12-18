@@ -119,7 +119,8 @@ class FountainInfo:
 class FountainState:
     """What is known about the device. A value the device has not returned yet is ``None``."""
 
-    fault: int | None = None
+    # The firmware answers with a boolean here, although the specification says a number.
+    fault: bool | int | None = None
     status: int | None = None
     mode: int | None = None
     water_interval: int | None = None
@@ -143,8 +144,18 @@ class FountainState:
 
     @property
     def has_fault(self) -> bool | None:
-        """True when the device reports a fault code other than 0."""
-        return None if self.fault is None else self.fault != 0
+        """True when the device reports a fault.
+
+        The specification describes a number where 0 means "no faults". Firmware 1.0.47_0030
+        answers ``true`` while everything is fine, and hass-xiaomi-miot reverses the value for
+        this model too. So a boolean is read as "healthy", and a number the way the
+        specification says. A fountain with a real fault has not been seen yet.
+        """
+        if self.fault is None:
+            return None
+        if isinstance(self.fault, bool):
+            return not self.fault
+        return self.fault != 0
 
     def merged(self, values: dict[str, Any]) -> FountainState:
         """Copy with the given properties replaced; the others keep their last value."""

@@ -19,8 +19,8 @@ First version.
   address; **Reconfigure** changes the address or the token.
 - Select: mode (auto, interval, constant); number: water interval (15–120 minutes).
 - Sensors: status (idle, water running), battery, charging state, filter life, filter days left.
-- Binary sensors: water shortage, pump blocked, fault (with the raw code), low battery, USB
-  power.
+- Binary sensors: water shortage, pump blocked, fault (with the device's raw answer), low
+  battery, USB power.
 - Switches: child lock, do not disturb; time: start and end of do not disturb; button: reset
   filter life.
 - Polling in four groups (15 s, 30 s, 60 s, 5 min) made for a device that sleeps on its

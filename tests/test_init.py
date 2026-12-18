@@ -154,7 +154,7 @@ async def test_setup_creates_the_device_and_entities(hass: HomeAssistant, fake: 
     assert hass.states.get(_eid(hass, "filter_days_left")).attributes["unit_of_measurement"] == "d"
     for key in ("water_shortage", "pump_blocked", "fault", "low_battery", "usb_power"):
         assert _state(hass, key) == "off", key
-    assert hass.states.get(_eid(hass, "fault")).attributes["code"] == 0
+    assert hass.states.get(_eid(hass, "fault")).attributes["raw_value"] is True
     assert hass.states.get(_eid(hass, "reset_filter")) is not None
 
     (device,) = dr.async_entries_for_config_entry(dr.async_get(hass), entry.entry_id)
@@ -182,7 +182,7 @@ async def test_states_follow_the_device(hass: HomeAssistant, fake: FakeFountain,
         mode=2,
         water_shortage=True,
         pump_blocked=True,
-        fault=7,
+        fault=False,
         charging_state=1,
         usb_power=True,
         low_battery=True,
@@ -195,7 +195,7 @@ async def test_states_follow_the_device(hass: HomeAssistant, fake: FakeFountain,
     assert _state(hass, "mode") == "constant"
     for key in ("water_shortage", "pump_blocked", "fault", "low_battery", "usb_power", "no_disturb"):
         assert _state(hass, key) == "on", key
-    assert hass.states.get(_eid(hass, "fault")).attributes["code"] == 7
+    assert hass.states.get(_eid(hass, "fault")).attributes["raw_value"] is False
     assert _state(hass, "charging_state") == "charging"
     assert _state(hass, "no_disturb_end") == "00:00:00"
 

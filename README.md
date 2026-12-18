@@ -126,7 +126,7 @@ their names on the device page.
 | Status                                        | sensor        | `idle` or `watering` (water is running right now)                  |
 | Water shortage                                | binary sensor | On when the tank needs a refill                                    |
 | Pump blocked                                  | binary sensor | On when the pump is blocked and needs cleaning                     |
-| Fault                                         | binary sensor | On when the fountain reports a fault; the attribute `code` has the raw code |
+| Fault                                         | binary sensor | On when the fountain reports a fault; the attribute `raw_value` has its answer |
 | Battery                                       | sensor        | Battery level, %                                                   |
 | Charging                                      | sensor        | `not_charging`, `charging` or `full`                               |
 | Low battery                                   | binary sensor | On when the fountain itself says the battery is low                |
