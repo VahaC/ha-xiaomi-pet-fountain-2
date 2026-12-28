@@ -3,4 +3,7 @@
 # pytest and pytest-asyncio. The integration itself has no extra runtime packages:
 # it uses "cryptography", which Home Assistant core always installs.
 pytest-homeassistant-custom-component==0.13.375
+# Home Assistant only asks for habluetooth>=4.0. 10.0.1 has no util.recover_adapter, which
+# the plugin above patches, so every test errors. Review this pin when bumping the plugin.
+habluetooth==9.0.0
 ruff==0.17.8
