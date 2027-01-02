@@ -9,6 +9,9 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    ignore:
+      # Pinned by hand to match pytest-homeassistant-custom-component: see requirements_test.txt.
+      - dependency-name: habluetooth
 
   - package-ecosystem: npm
     directory: /card
